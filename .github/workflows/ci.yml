@@ -185,7 +185,7 @@ jobs:
         env:
           # `sys.monitoring` makes coverage much cheaper than the C tracer. coverage uses
           # it by default on Python 3.14; Python 3.11 does not have it.
-          COVERAGE_CORE: ${{ matrix.python-version == '3.11' && 'ctrace' || 'sysmon' }}
+          COVERAGE_CORE: ${{ startsWith(matrix.python-version, '3.11') && 'ctrace' || 'sysmon' }}
         run: |
           . .venv/bin/activate
           pytest \
