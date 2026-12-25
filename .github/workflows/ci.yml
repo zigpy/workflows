@@ -183,9 +183,11 @@ jobs:
           echo "::add-matcher::.github/workflows/matchers/python.json"
       - name: Run pytest
         env:
-          # `sys.monitoring` makes coverage much cheaper than the C tracer. coverage uses
-          # it by default on Python 3.14; Python 3.11 does not have it.
-          COVERAGE_CORE: ${{ startsWith(matrix.python-version, '3.11') && 'ctrace' || 'sysmon' }}
+          # `sys.monitoring` makes coverage much cheaper than the C tracer. It exists since
+          # Python 3.12, but coverage only uses it by default since 3.14. Empty means unset.
+          COVERAGE_CORE: >-
+            ${{ (startsWith(matrix.python-version, '3.12') ||
+            startsWith(matrix.python-version, '3.13')) && 'sysmon' || '' }}
         run: |
           . .venv/bin/activate
           pytest \
